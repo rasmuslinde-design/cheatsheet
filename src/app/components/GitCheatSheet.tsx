@@ -1,34 +1,52 @@
-import { GitBranch, FolderGit2, FilePlus, Save, Upload, Download } from 'lucide-react';
+import {
+  GitBranch,
+  FolderGit2,
+  FilePlus,
+  Save,
+  Upload,
+  Download,
+} from "lucide-react";
+import { useI18n } from "../i18n";
 
 export function GitCheatSheet() {
+  const { t } = useI18n();
   const examples = [
     {
-      title: 'git init',
+      title: "git init",
       icon: FolderGit2,
-      command: 'git init',
-      description: 'Initialize a new Git repository in the current folder',
+      command: "git init",
+      description: t(
+        "Initialize a new Git repository in the current folder",
+        "Loo uude kausta Git repository (init)",
+      ),
       diagram: (
         <div className="space-y-3">
           <div className="flex items-center gap-3">
-            <div className="bg-slate-200 px-4 py-2 rounded-lg text-sm font-mono">my-project/</div>
+            <div className="bg-slate-200 px-4 py-2 rounded-lg text-sm font-mono">
+              my-project/
+            </div>
             <span className="text-2xl">→</span>
             <div className="bg-green-100 border-2 border-green-500 px-4 py-2 rounded-lg text-sm font-mono">
               my-project/ <span className="text-green-600">.git/</span>
             </div>
           </div>
           <div className="text-xs text-slate-600 bg-slate-50 p-3 rounded-lg">
-            ✓ Creates .git folder<br />
-            ✓ Starts tracking changes<br />
-            ✓ Run once per project
+            ✓ {t("Creates .git folder", "Loob .git kausta")}
+            <br />✓{" "}
+            {t("Starts tracking changes", "Alustab muudatuste jälgimist")}
+            <br />✓ {t("Run once per project", "Tee üks kord projekti kohta")}
           </div>
         </div>
       ),
     },
     {
-      title: 'git add',
+      title: "git add",
       icon: FilePlus,
-      command: 'git add .\ngit add filename.js',
-      description: 'Stage files for commit (prepare files to be saved)',
+      command: "git add .\ngit add filename.js",
+      description: t(
+        "Stage files for commit (prepare files to be saved)",
+        "Lisa failid staging alasse (valmis commitiks)",
+      ),
       diagram: (
         <div className="space-y-3">
           <div className="flex items-center gap-2">
@@ -41,17 +59,24 @@ export function GitCheatSheet() {
             </div>
           </div>
           <div className="text-xs text-slate-600 bg-slate-50 p-3 rounded-lg">
-            <span className="font-mono text-green-600">git add .</span> = Add all files<br />
-            <span className="font-mono text-green-600">git add file.js</span> = Add specific file
+            <span className="font-mono text-green-600">git add .</span> ={" "}
+            {t("Add all files", "Lisa kõik failid")}
+            <br />
+            <span className="font-mono text-green-600">
+              git add file.js
+            </span> = {t("Add specific file", "Lisa konkreetne fail")}
           </div>
         </div>
       ),
     },
     {
-      title: 'git commit',
+      title: "git commit",
       icon: Save,
       command: 'git commit -m "Description of changes"',
-      description: 'Save staged changes with a message',
+      description: t(
+        "Save staged changes with a message",
+        "Salvesta staged muudatused koos sõnumiga",
+      ),
       diagram: (
         <div className="space-y-3">
           <div className="flex items-center gap-2">
@@ -64,18 +89,23 @@ export function GitCheatSheet() {
             </div>
           </div>
           <div className="text-xs text-slate-600 bg-slate-50 p-3 rounded-lg">
-            💾 Creates a checkpoint<br />
-            📝 Requires a message (-m)<br />
-            ⏰ Records timestamp & author
+            💾 {t("Creates a checkpoint", "Loob kontrollpunkti")}
+            <br />
+            📝 {t("Requires a message (-m)", "Vajab sõnumit (-m)")}
+            <br />⏰{" "}
+            {t("Records timestamp & author", "Salvestab aja ja autori")}
           </div>
         </div>
       ),
     },
     {
-      title: 'git push',
+      title: "git push",
       icon: Upload,
-      command: 'git push origin main',
-      description: 'Upload local commits to remote repository (GitHub)',
+      command: "git push origin main",
+      description: t(
+        "Upload local commits to remote repository (GitHub)",
+        "Laadi commitid remote’i (nt GitHub)",
+      ),
       diagram: (
         <div className="space-y-3">
           <div className="flex items-center gap-2">
@@ -88,18 +118,27 @@ export function GitCheatSheet() {
             </div>
           </div>
           <div className="text-xs text-slate-600 bg-slate-50 p-3 rounded-lg">
-            ↗️ Uploads your commits<br />
-            🌐 Makes code available online<br />
-            👥 Shares with team
+            ↗️ {t("Uploads your commits", "Laeb commitid üles")}
+            <br />
+            🌐{" "}
+            {t(
+              "Makes code available online",
+              "Teeb koodi veebis kättesaadavaks",
+            )}
+            <br />
+            👥 {t("Shares with team", "Jagab tiimiga")}
           </div>
         </div>
       ),
     },
     {
-      title: 'git pull',
+      title: "git pull",
       icon: Download,
-      command: 'git pull origin main',
-      description: 'Download latest changes from remote repository',
+      command: "git pull origin main",
+      description: t(
+        "Download latest changes from remote repository",
+        "Tõmba viimased muudatused remote’ist",
+      ),
       diagram: (
         <div className="space-y-3">
           <div className="flex items-center gap-2">
@@ -112,9 +151,11 @@ export function GitCheatSheet() {
             </div>
           </div>
           <div className="text-xs text-slate-600 bg-slate-50 p-3 rounded-lg">
-            ↙️ Downloads updates<br />
-            🔄 Syncs with team changes<br />
-            ⚡ Run before starting work
+            ↙️ {t("Downloads updates", "Laeb uuendused alla")}
+            <br />
+            🔄 {t("Syncs with team changes", "Sünkib tiimi muudatustega")}
+            <br />⚡{" "}
+            {t("Run before starting work", "Käivita enne töö alustamist")}
           </div>
         </div>
       ),
@@ -131,7 +172,9 @@ export function GitCheatSheet() {
           </div>
           <h1 className="text-6xl font-bold text-green-600">Git</h1>
         </div>
-        <p className="text-slate-600 text-xl">Essential Commands & Workflow</p>
+        <p className="text-slate-600 text-xl">
+          {t("Essential Commands & Workflow", "Olulised käsud ja töövoog")}
+        </p>
       </div>
 
       {/* Examples Grid */}
@@ -146,14 +189,18 @@ export function GitCheatSheet() {
               {/* Title */}
               <div className="bg-green-100 px-4 py-3 border-b-2 border-green-200 flex items-center gap-2">
                 <Icon className="w-5 h-5 text-green-600" />
-                <h3 className="text-lg font-bold text-green-900">{example.title}</h3>
+                <h3 className="text-lg font-bold text-green-900">
+                  {example.title}
+                </h3>
               </div>
 
               {/* Command and Diagram */}
               <div className="grid grid-cols-2 divide-x-2 divide-green-200">
                 {/* Left: Command */}
                 <div className="p-4 bg-slate-50">
-                  <div className="text-xs text-slate-500 mb-2 font-semibold uppercase">Command</div>
+                  <div className="text-xs text-slate-500 mb-2 font-semibold uppercase">
+                    {t("Command", "Käsk")}
+                  </div>
                   <pre className="font-mono text-sm text-green-700 font-bold leading-relaxed mb-4 bg-white p-3 rounded border border-green-200">
                     {example.command}
                   </pre>
@@ -165,7 +212,9 @@ export function GitCheatSheet() {
                 {/* Right: Diagram */}
                 <div className="p-4 bg-white flex items-center">
                   <div className="w-full">
-                    <div className="text-xs text-slate-500 mb-3 font-semibold uppercase">Visual Diagram</div>
+                    <div className="text-xs text-slate-500 mb-3 font-semibold uppercase">
+                      {t("Visual Diagram", "Visuaalne skeem")}
+                    </div>
                     {example.diagram}
                   </div>
                 </div>
@@ -177,7 +226,12 @@ export function GitCheatSheet() {
 
       {/* Footer */}
       <div className="mt-10 pt-6 border-t-2 border-green-200 text-center">
-        <p className="text-sm text-slate-500">Git Cheat Sheet • Version Control Commands</p>
+        <p className="text-sm text-slate-500">
+          {t(
+            "Git Cheat Sheet • Version Control Commands",
+            "Git spikker • Versioonihalduse käsud",
+          )}
+        </p>
       </div>
     </div>
   );
